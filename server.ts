@@ -82,8 +82,20 @@ async function startServer() {
         }
       });
 
-      const rawText = response.text || "{}";
-      const parsedData = JSON.parse(rawText.trim());
+      let rawText = response.text ? response.text.trim() : "{}";
+      
+      // Clean up markdown block wraps if they were accidentally appended
+      if (rawText.startsWith("```")) {
+        rawText = rawText.replace(/^```(?:json)?/, "").replace(/```$/, "").trim();
+      }
+      
+      let parsedData;
+      try {
+        parsedData = JSON.parse(rawText || "{}");
+      } catch (jsonErr) {
+        console.error("Gemini output was not valid JSON:", rawText);
+        throw new Error("AI가 생성한 번역 결과가 유효한 JSON 형식이 아닙니다.");
+      }
       
       return res.json(parsedData);
     } catch (err: any) {

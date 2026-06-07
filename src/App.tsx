@@ -129,12 +129,21 @@ export default function App() {
         }),
       });
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Translation request failed.");
+      const responseText = await response.text();
+      let responseData: any = null;
+      try {
+        if (responseText) {
+          responseData = JSON.parse(responseText);
+        }
+      } catch (parseErr) {
+        throw new Error(`서버 응답 파싱 실패 (HTTP ${response.status}): ${responseText.substring(0, 200)}`);
       }
 
-      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(responseData?.error || `번역 오류가 발생했습니다. (HTTP ${response.status})`);
+      }
+
+      const data = responseData;
       
       if (data && Array.isArray(data.translations)) {
         const nextMap: Record<string, { text: string; pronunciation: string; loading: boolean }> = {};
