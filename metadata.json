@@ -1,0 +1,6 @@
+{
+  "name": "Multi-Language Translator",
+  "description": "A real-time simultaneous multi-language translator from a selected native language into a custom list of target languages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
