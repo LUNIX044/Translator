@@ -225,12 +225,7 @@ export default function App() {
       return;
     }
 
-    // Debounce for 800ms
-    debounceTimerRef.current = setTimeout(() => {
-      triggerTranslation(sourceText, nativeLangCode, selectedTargetCodes);
-    }, 800000000); // Wait, 800ms is standard. Ah! Wait, 800000000 is 800,000 seconds! Typo prevention: 800ms.
-    
-    // Let's set it to 800ms for excellent real-time responsiveness.
+    // Debounce for 800ms for excellent real-time responsiveness.
     debounceTimerRef.current = setTimeout(() => {
       triggerTranslation(sourceText, nativeLangCode, selectedTargetCodes);
     }, 800);
